@@ -13,21 +13,21 @@
 
 
 
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="24dp"
-
+        android:layout_marginEnd="16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
->
+        app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/imgPokeBall"
-            android:layout_width="150dp"
-            android:layout_height="150dp"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
             android:alpha="0.28"
             android:contentDescription="@string/pokeball_decoration"
             android:src="@drawable/ic_pokeball"
@@ -53,7 +53,8 @@
             android:textColor="@color/white"
             android:text="@string/pokedex_subtitle"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/pokedexTitle"/>
+            app:layout_constraintTop_toBottomOf="@id/pokedexTitle"
+            app:layout_constraintBottom_toBottomOf="parent"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <LinearLayout
@@ -61,12 +62,29 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:orientation="vertical"
-        android:background="@color/white"
+        android:background="@drawable/bg_content"
         app:layout_constraintTop_toBottomOf="@id/header"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent">
 
+        <EditText
+            android:id="@+id/inputSearch"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_search"
+            android:layout_marginTop="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:autofillHints=""
+            android:drawableStart="@drawable/ic_search"
+            android:hint="@string/search_hint"
+            android:textSize="14sp"
+            android:inputType="text"
+            android:maxLines="1"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:paddingHorizontal="16dp"/>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvPokemon"
