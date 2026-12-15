@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -19,10 +20,11 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
-        //get recyclerview by Id
+        //get views by ID
         val rvPokemon = findViewById<RecyclerView>(R.id.rvPokemon)
+        val header = findViewById<ConstraintLayout>(R.id.header)
         //defined the list layout inside activity_main.xml
-        applyWindowInsets(rvPokemon)
+        applyWindowInsets(header,rvPokemon)
 
         //create adapter
         val adapter = PokemonAdapter( onClickListener = { clickedPokemon ->
@@ -41,13 +43,15 @@ class MainActivity : AppCompatActivity() {
     }
 
 
-    private fun applyWindowInsets(recyclerView: RecyclerView){
-        ViewCompat.setOnApplyWindowInsetsListener(recyclerView) {
+    private fun applyWindowInsets(header: ConstraintLayout, recyclerView: RecyclerView){
+        ViewCompat.setOnApplyWindowInsetsListener(header) {
             view, insets->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val headerPadding = header.paddingTop
+            val recyclerViewPadding = recyclerView.paddingBottom
             view.updatePadding(
-                top = recyclerView.paddingTop + bars.top,
-                bottom = recyclerView.paddingBottom + bars.bottom
+                top = headerPadding + bars.top,
+                bottom = recyclerViewPadding + bars.bottom
             )
             insets
 
