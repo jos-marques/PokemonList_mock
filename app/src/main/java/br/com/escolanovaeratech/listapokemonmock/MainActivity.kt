@@ -26,8 +26,11 @@ class MainActivity : AppCompatActivity() {
         val rvPokemon = findViewById<RecyclerView>(R.id.rvPokemon)
         val header = findViewById<ConstraintLayout>(R.id.header)
 
+        /*
         //defined the list layout inside activity_main.xml
-        applyWindowInsets(header,rvPokemon)
+        */
+
+        applyWindowInsets(header)
 
         //create adapter
         val adapter = PokemonAdapter( onClickListener = { clickedPokemon ->
@@ -58,15 +61,14 @@ class MainActivity : AppCompatActivity() {
     }
 
 
-    private fun applyWindowInsets(header: ConstraintLayout, recyclerView: RecyclerView){
-        ViewCompat.setOnApplyWindowInsetsListener(header) {
+    private fun applyWindowInsets(header: ConstraintLayout){
+        val main = findViewById<ConstraintLayout>(R.id.main)
+        ViewCompat.setOnApplyWindowInsetsListener(main) {
             view, insets->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             val headerPadding = header.paddingTop
-            val recyclerViewPadding = recyclerView.paddingBottom
             view.updatePadding(
                 top = headerPadding + bars.top,
-                bottom = recyclerViewPadding + bars.bottom
             )
             insets
 
