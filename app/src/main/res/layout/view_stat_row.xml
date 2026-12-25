@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="16dp">
+
+    <TextView
+        android:id="@+id/txtStatLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:layout_weight="0.4"
+        android:layout_marginStart="16dp"
+        tools:text="HP"/>
+
+    <TextView
+        android:id="@+id/txtStatValue"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        tools:text="48"
+        android:layout_marginStart="16dp"
+        android:layout_weight="0.2"
+        android:textColor="@color/text_secondary" />
+
+    <ProgressBar
+        android:id="@+id/progressStat"
+        style="@android:style/Widget.ProgressBar.Horizontal"
+        android:layout_width="0dp"
+        android:layout_height="10dp"
+        android:layout_marginStart="12dp"
+        android:layout_weight="0.8"
+        android:max="100"
+        tools:progress="55"
+        android:progressDrawable="@drawable/bg_stat_progress"/>
+</LinearLayout>

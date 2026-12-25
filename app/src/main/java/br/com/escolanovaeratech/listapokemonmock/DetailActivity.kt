@@ -2,11 +2,13 @@ package br.com.escolanovaeratech.listapokemonmock
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.LayerDrawable
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -48,7 +50,7 @@ class DetailActivity : AppCompatActivity() {
         val main = findViewById<ConstraintLayout>(R.id.main)
 
         val typesContainer = findViewById<LinearLayout>(R.id.typesContainer)
-
+        val statsContainer = findViewById<LinearLayout>(R.id.statsContainer)
         //update info if pokemon exists
         if(pokemonModel != null) {
             imgPokemon.setImageResource(pokemonModel.imageRes)
@@ -73,6 +75,38 @@ class DetailActivity : AppCompatActivity() {
                 chip.background = chip.background.mutate().also {it.setTint(typeColor)}
                 typesContainer.addView(chip)
             }
+
+            //bind stats
+            statsContainer.removeAllViews()
+            val stats = listOf(
+                //best to use Data class instead of Triple
+                Triple(getString(R.string.stat_hp), pokemonModel.hp, R.color.stat_hp),
+                Triple(getString(R.string.stat_attack), pokemonModel.attack, R.color.stat_attack),
+                Triple(getString(R.string.stat_defense), pokemonModel.defense, R.color.stat_defense),
+                Triple(getString(R.string.stat_special_attack), pokemonModel.specialAttack, R.color.stat_special_attack),
+                Triple(getString(R.string.stat_special_defense), pokemonModel.specialDefense, R.color.stat_special_defense),
+                Triple(getString(R.string.stat_speed), pokemonModel.speed, R.color.stat_speed)
+            )
+            val inflaterStat = LayoutInflater.from(this)
+            stats.forEach { (label, value, colorRes) ->
+                val row = inflaterStat.inflate(R.layout.view_stat_row, statsContainer, false)
+                //get data from view_stat_row
+                val txtLabel = row.findViewById<TextView>(R.id.txtStatLabel)
+                val txtValue = row.findViewById<TextView>(R.id.txtStatValue)
+                val progressStat = row.findViewById<ProgressBar>(R.id.progressStat)
+
+                txtLabel.text = label
+                txtValue.text = value.toString()
+                val progressColor = ContextCompat.getColor(this,colorRes)
+                val layers = ContextCompat.getDrawable(this, R.drawable.bg_stat_progress) as LayerDrawable
+                layers.findDrawableByLayerId(android.R.id.progress)
+                    .setTint(progressColor)
+                progressStat.progressDrawable = layers
+                progressStat.progress = value
+                statsContainer.addView(row)
+
+            }
+
         }
 
     }
